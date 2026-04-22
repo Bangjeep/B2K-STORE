@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2K STORE | Thrift Shop Premium</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind Config for Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        vintage: {
+                            50: '#fcf9f3',
+                            100: '#f5efe1',
+                            200: '#eadebf',
+                            300: '#ddc695',
+                            400: '#d1ab64',
+                            500: '#c79541',
+                            600: '#b87c35',
+                            700: '#9a612f',
+                            800: '#7f512c',
+                            900: '#674226',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-sans text-stone-800 bg-vintage-50 antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav border-b border-vintage-200 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="text-2xl font-bold tracking-tighter text-vintage-900 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-vintage-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        B2K STORE
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#beranda" class="text-stone-600 hover:text-vintage-600 font-medium transition-colors">Beranda</a>
+                    <a href="#keunggulan" class="text-stone-600 hover:text-vintage-600 font-medium transition-colors">Keunggulan</a>
+                    <a href="#koleksi" class="text-stone-600 hover:text-vintage-600 font-medium transition-colors">Koleksi</a>
+                    <a href="#testimoni" class="text-stone-600 hover:text-vintage-600 font-medium transition-colors">Testimoni</a>
+                    <a href="#koleksi" class="bg-vintage-800 text-white px-6 py-2.5 rounded-full font-semibold hover:bg-vintage-900 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">Belanja Sekarang</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-stone-600 hover:text-vintage-900 focus:outline-none p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-vintage-200 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#beranda" class="block px-3 py-3 rounded-md text-base font-medium text-stone-700 hover:text-vintage-600 hover:bg-vintage-50 mobile-link">Beranda</a>
+                <a href="#keunggulan" class="block px-3 py-3 rounded-md text-base font-medium text-stone-700 hover:text-vintage-600 hover:bg-vintage-50 mobile-link">Keunggulan</a>
+                <a href="#koleksi" class="block px-3 py-3 rounded-md text-base font-medium text-stone-700 hover:text-vintage-600 hover:bg-vintage-50 mobile-link">Koleksi</a>
+                <a href="#testimoni" class="block px-3 py-3 rounded-md text-base font-medium text-stone-700 hover:text-vintage-600 hover:bg-vintage-50 mobile-link">Testimoni</a>
+                <a href="#koleksi" class="block mt-4 w-full text-center bg-vintage-800 text-white px-6 py-3 rounded-full font-semibold hover:bg-vintage-900 transition-colors shadow-md mobile-link">Belanja Sekarang</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
+                <!-- Text Content -->
+                <div class="w-full lg:w-1/2 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-vintage-200/50 text-vintage-800 font-semibold text-sm mb-6 border border-vintage-300">
+                        <span class="relative flex h-3 w-3">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-vintage-500 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-3 w-3 bg-vintage-600"></span>
+                        </span>
+                        Koleksi Musim Hujan Telah Hadir!
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-stone-900 mb-6 leading-tight">
+                        Tampil Gaya <br class="hidden sm:block" /> 
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-vintage-600 to-vintage-800">Gak Pake Mahal.</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-stone-600 mb-10 max-w-2xl mx-auto lg:mx-0">
+                        Temukan harta karun fashion tersembunyi. Baju thrift berkualitas tinggi, sudah dicuci bersih, wangi, dan siap membuatmu tampil beda.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#koleksi" class="w-full sm:w-auto px-8 py-4 bg-vintage-800 text-white rounded-full font-bold text-lg hover:bg-stone-900 transition-all shadow-xl hover:shadow-2xl transform hover:-translate-y-1 text-center">
+                            Lihat Katalog
+                        </a>
+                        <a href="#keunggulan" class="w-full sm:w-auto px-8 py-4 bg-white text-stone-700 border border-stone-200 rounded-full font-bold text-lg hover:bg-stone-50 hover:border-stone-300 transition-all text-center">
+                            Pelajari Lebih Lanjut
+                        </a>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="mt-12 grid grid-cols-3 gap-4 border-t border-vintage-200 pt-8 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-3xl font-bold text-vintage-800">5k+</p>
+                            <p class="text-sm text-stone-500 font-medium">Pelanggan</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-vintage-800">10k+</p>
+                            <p class="text-sm text-stone-500 font-medium">Item Terjual</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold text-vintage-800">4.9</p>
+                            <div class="flex items-center text-yellow-400 text-sm mt-1">
+                                ★★★★★
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="w-full lg:w-1/2 relative">
+                    <!-- Decorative background element -->
+                    <div class="absolute inset-0 bg-vintage-300 rounded-[3rem] transform rotate-3 scale-105 -z-10 opacity-50"></div>
+                    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Rak Baju Thrift" class="rounded-[3rem] shadow-2xl object-cover w-full h-[400px] sm:h-[500px] lg:h-[600px] object-center border-4 border-white" />
+                    
+                    <!-- Floating badge -->
+                    <div class="absolute bottom-8 -left-4 sm:left-[-2rem] bg-white p-4 rounded-2xl shadow-xl flex items-center gap-4 animate-bounce" style="animation-duration: 3s;">
+                        <div class="bg-green-100 p-3 rounded-full text-green-600">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-stone-800">100% Original</p>
+                            <p class="text-xs text-stone-500">Kurasi Ketat</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keunggulan Section -->
+    <section id="keunggulan" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-vintage-600 font-bold tracking-wide uppercase text-sm mb-2">Kenapa Memilih Kami?</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-stone-900">Bukan Sekadar Baju Bekas Biasa</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Feature 1 -->
+                <div class="p-8 rounded-3xl bg-vintage-50 border border-vintage-100 hover:shadow-xl transition-shadow duration-300 group">
+                    <div class="w-14 h-14 bg-vintage-200 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-vintage-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-stone-900 mb-3">Kualitas Premium</h4>
+                    <p class="text-stone-600 leading-relaxed">Setiap potong pakaian dikurasi ketat. Tidak ada robek, luntur, atau noda membandel. Kondisi 90-95% seperti baru.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="p-8 rounded-3xl bg-vintage-50 border border-vintage-100 hover:shadow-xl transition-shadow duration-300 group">
+                    <div class="w-14 h-14 bg-vintage-200 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-vintage-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-stone-900 mb-3">Siap Pakai</h4>
+                    <p class="text-stone-600 leading-relaxed">Semua baju sudah melalui proses pencucian bersih (laundry), disetrika uap, dan diberi pewangi. Langsung pakai tanpa repot.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="p-8 rounded-3xl bg-vintage-50 border border-vintage-100 hover:shadow-xl transition-shadow duration-300 group">
+                    <div class="w-14 h-14 bg-vintage-200 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-vintage-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h4 class="text-xl font-bold text-stone-900 mb-3">Eco-Friendly</h4>
+                    <p class="text-stone-600 leading-relaxed">Dengan membeli pakaian thrift, kamu turut serta mengurangi limbah tekstil dan mendukung gaya hidup berkelanjutan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Koleksi Section -->
+    <section id="koleksi" class="py-20 bg-vintage-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <h2 class="text-vintage-700 font-bold tracking-wide uppercase text-sm mb-2">Katalog Terbaru</h2>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-stone-900">Temukan Gaya Unikmu</h3>
+                </div>
+                <!-- Categories filter (mockup visual) -->
+                <div class="flex overflow-x-auto hide-scrollbar gap-3 pb-2">
+                    <button class="px-5 py-2 bg-stone-900 text-white rounded-full text-sm font-medium whitespace-nowrap">Semua</button>
+                    <button class="px-5 py-2 bg-white text-stone-600 border border-stone-200 rounded-full text-sm font-medium hover:bg-stone-50 whitespace-nowrap">Kemeja</button>
+                    <button class="px-5 py-2 bg-white text-stone-600 border border-stone-200 rounded-full text-sm font-medium hover:bg-stone-50 whitespace-nowrap">Jaket & Hoodie</button>
+                    <button class="px-5 py-2 bg-white text-stone-600 border border-stone-200 rounded-full text-sm font-medium hover:bg-stone-50 whitespace-nowrap">Kaos Vintage</button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+                <!-- Product 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative aspect-[4/5] overflow-hidden">
+                        <img src="https://i.pinimg.com/736x/32/3b/b8/323bb829c700abd79b1ba94138c8eb7f.jpg" alt="Kemeja" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-md">
+                            Rare Item
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <p class="text-xs text-vintage-600 font-bold mb-1">KEMEJA</p>
+                        <h4 class="text-sm sm:text-base font-bold text-stone-900 mb-2 line-clamp-1">Kemeja Detachable Collar Shirt-Thomas Shelby</h4>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 mt-4">
+                            <p class="text-base sm:text-lg font-extrabold text-stone-900">Rp 375.000</p>
+                            <button onclick="alert('Masuk ke keranjang (Simulasi)')" class="bg-stone-900 text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-bold hover:bg-vintage-600 transition-colors w-full sm:w-auto text-center">
+                                Beli
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative aspect-[4/5] overflow-hidden">
+                        <img src="https://i.pinimg.com/736x/38/25/e9/3825e9aa8b7397db8717e025b130c636.jpg" alt="Jersey" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <p class="text-xs text-vintage-600 font-bold mb-1">JERSEY</p>
+                        <h4 class="text-sm sm:text-base font-bold text-stone-900 mb-2 line-clamp-1">Jersey King Manchaster United</h4>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 mt-4">
+                            <p class="text-base sm:text-lg font-extrabold text-stone-900">Rp 950.000</p>
+                            <button onclick="alert('Masuk ke keranjang (Simulasi)')" class="bg-stone-900 text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-bold hover:bg-vintage-600 transition-colors w-full sm:w-auto text-center">
+                                Beli
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative aspect-[4/5] overflow-hidden">
+                        <img src="https://i.pinimg.com/736x/97/93/e0/9793e04487931123b3a1c3e1dde7a486.jpg" alt="Denim Mini Dress" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <p class="text-xs text-vintage-600 font-bold mb-1">Mini Dress</p>
+                        <h4 class="text-sm sm:text-base font-bold text-stone-900 mb-2 line-clamp-1">Denim Mini Dress-Lisa</h4>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 mt-4">
+                            <p class="text-base sm:text-lg font-extrabold text-stone-900">Rp 750.000</p>
+                            <button onclick="alert('Masuk ke keranjang (Simulasi)')" class="bg-stone-900 text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-bold hover:bg-vintage-600 transition-colors w-full sm:w-auto text-center">
+                                Beli
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative aspect-[4/5] overflow-hidden">
+                        <img src="https://i.pinimg.com/236x/f4/e1/d3/f4e1d35345628fd9ca1985b09ef03c17.jpg" alt="Baggy Jeans" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 sm:p-5">
+                        <p class="text-xs text-vintage-600 font-bold mb-1">Baggy Jeans</p>
+                        <h4 class="text-sm sm:text-base font-bold text-stone-900 mb-2 line-clamp-1">Celana Baggy Jeans B2K</h4>
+                        <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 mt-4">
+                            <p class="text-base sm:text-lg font-extrabold text-stone-900">Rp 575.000</p>
+                            <button onclick="alert('Masuk ke keranjang (Simulasi)')" class="bg-stone-900 text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-bold hover:bg-vintage-600 transition-colors w-full sm:w-auto text-center">
+                                Beli
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="#" class="inline-flex items-center gap-2 text-vintage-700 font-bold hover:text-vintage-900 transition-colors group">
+                    Lihat Semua Koleksi di Instagram
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner CTA -->
+    <section class="py-16 bg-stone-900 relative overflow-hidden">
+        <!-- Dekorasi Background -->
+        <div class="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-vintage-600 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+        <div class="absolute bottom-0 left-0 -mb-10 -ml-10 w-64 h-64 bg-vintage-800 rounded-full mix-blend-multiply filter blur-3xl opacity-50"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-6">Diskon 10% Untuk Pembelian Pertamamu!</h2>
+            <p class="text-stone-300 mb-8 max-w-2xl mx-auto text-lg">Daftar newsletter kami dan dapatkan update pertama kali saat ada bongkaran bal baru.</p>
+            <form class="max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+                <input type="email" placeholder="Masukkan email kamu" class="flex-1 px-5 py-4 rounded-full focus:outline-none focus:ring-2 focus:ring-vintage-500 bg-white/10 text-white placeholder-stone-400 border border-stone-700" required>
+                <button type="button" onclick="alert('Terima kasih sudah berlangganan!')" class="px-8 py-4 bg-vintage-500 text-white rounded-full font-bold hover:bg-vintage-600 transition-colors w-full sm:w-auto">
+                    Klaim Diskon
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section id="testimoni" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-vintage-600 font-bold tracking-wide uppercase text-sm mb-2">Kata Mereka</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-stone-900">Langganan Kami Puas</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-3xl bg-vintage-50 border border-vintage-100">
+                    <div class="flex text-yellow-400 mb-4">
+                        ★★★★★
+                    </div>
+                    <p class="text-stone-700 mb-6 italic">"Gila sih, order denim mini dress datangnya wangi banget kayak baju baru keluar dari mall. Gak ada cacat sama sekali. Next bakal order lagi!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-stone-300 rounded-full overflow-hidden flex-shrink-0">
+                            <img src="https://ui-avatars.com/api/?name=Budi+Santoso&background=d1ab64&color=fff" alt="User" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-stone-900">Davina Karamoy</h5>
+                            <p class="text-xs text-stone-500">Mahasiswi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-8 rounded-3xl bg-vintage-50 border border-vintage-100">
+                    <div class="flex text-yellow-400 mb-4">
+                        ★★★★★
+                    </div>
+                    <p class="text-stone-700 mb-6 italic">"Harga kantong pelajar tapi kualitas sultan. Kemejannya tebel dan ukurannya pas banget di aku. Adminnya juga fast respon!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-stone-300 rounded-full overflow-hidden flex-shrink-0">
+                            <img src="https://ui-avatars.com/api/?name=Siti+Aisyah&background=b87c35&color=fff" alt="User" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-stone-900">Alex Bizer</h5>
+                            <p class="text-xs text-stone-500">Atlit Tinju</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-8 rounded-3xl bg-vintage-50 border border-vintage-100">
+                    <div class="flex text-yellow-400 mb-4">
+                        ★★★★★
+                    </div>
+                    <p class="text-stone-700 mb-6 italic">"Suka banget sama konsep tokonya. Bajunya unik-unik susah dicari di tempat lain. Packagingnya juga aman dan rapih."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-stone-300 rounded-full overflow-hidden flex-shrink-0">
+                            <img src="https://ui-avatars.com/api/?name=Riko+Pratama&background=9a612f&color=fff" alt="User" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-stone-900">Yoga vs Alpat</h5>
+                            <p class="text-xs text-stone-500">Kolektor Vintage</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-stone-300 py-12 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div class="md:col-span-1">
+                    <a href="#" class="text-2xl font-bold tracking-tighter text-white flex items-center gap-2 mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-vintage-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        B2K STORE
+                    </a>
+                    <p class="text-sm text-stone-400 leading-relaxed">
+                        Destinasi thrifting online terpercaya. Kurasi fashion terbaik untuk gaya otentik kamu setiap hari.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4">Tautan</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#beranda" class="hover:text-vintage-400 transition-colors">Beranda</a></li>
+                        <li><a href="#keunggulan" class="hover:text-vintage-400 transition-colors">Keunggulan</a></li>
+                        <li><a href="#koleksi" class="hover:text-vintage-400 transition-colors">Katalog Koleksi</a></li>
+                        <li><a href="#testimoni" class="hover:text-vintage-400 transition-colors">Testimoni</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Bantuan</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-vintage-400 transition-colors">Cara Pemesanan</a></li>
+                        <li><a href="#" class="hover:text-vintage-400 transition-colors">Kebijakan Pengembalian</a></li>
+                        <li><a href="#" class="hover:text-vintage-400 transition-colors">Tanya Jawab (FAQ)</a></li>
+                        <li><a href="#" class="hover:text-vintage-400 transition-colors">Cek Resi</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Hubungi Kami</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            b2kstore@gmail.com
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                            0819-9937-3710 (WA Only)
+                        </li>
+                    </ul>
+                    <div class="flex gap-4 mt-4">
+                        <!-- Instagram -->
+                        <a href="#" class="text-stone-400 hover:text-white transition-colors">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                        <!-- Tiktok -->
+                        <a href="#" class="text-stone-400 hover:text-white transition-colors">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-stone-800 pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
+                <p>&copy; 2026 B2K Thrift Shop. All rights reserved.</p>
+                <p class="mt-2 md:mt-0">Dibuat dengan ❤️ untuk Bumi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script for interactivity -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-sm');
+                navbar.classList.replace('py-4', 'py-2');
+            } else {
+                navbar.classList.remove('shadow-sm');
+                navbar.classList.replace('py-2', 'py-4');
+            }
+        });
+    </script>
+</body>
+</html>
